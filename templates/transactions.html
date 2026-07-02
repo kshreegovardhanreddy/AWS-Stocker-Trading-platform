@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Transactions - Stocker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      margin: 0;
+      padding: 0;
+      background-color: #101010;
+      color: white;
+    }
+    nav {
+      background-color: #212222;
+      color: white;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      font-family: 'Times New Roman', Times, serif;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo img {
+      height: 36px;
+      width: 36px;
+      border-radius: 8px;
+      margin-right: 8px;
+    }
+    .nav-center ul {
+      list-style: none;
+      display: flex;
+      font-size: 20px;
+      gap: 20px;
+      font-family: 'Times New Roman', Times, serif;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-center a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .nav-center a:hover, .nav-center a.active {
+      color: #ffdd57;
+    }
+    .nav-actions .btn {
+      background-color: #a0a09d;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+      font-family: 'Times New Roman', Times, serif;
+      margin-left: 10px;
+    }
+    .nav-actions .btn:hover {
+      background-color: #ffc107;
+      color: black;
+    }
+    .header {
+      background: #212222;
+      color: #fff;
+      padding: 0;
+      box-shadow: 0 2px 12px #4161ff22;
+      font-family: 'Times New Roman', Times, serif;
+      width: 100vw;
+    }
+    .header .container-fluid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+    .sitename {
+      font-size: 26px;
+      color: #248af8;
+      font-family: 'Times New Roman', Times, serif;
+      margin: 0 0 0 6px;
+      display: flex;
+      align-items: center;
+      height: 70px;
+    }
+    .navmenu {
+      display: flex;
+      align-items: center;
+      height: 70px;
+      flex: 1;
+    }
+    .navmenu ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+      font-size: 20px;
+      margin: 0;
+      padding: 0;
+      font-family: 'Times New Roman', Times, serif;
+      align-items: center;
+      height: 70px;
+    }
+    .navmenu ul li {
+      display: flex;
+      align-items: center;
+      height: 70px;
+    }
+    .navmenu a {
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.3s;
+      font-family: 'Times New Roman', Times, serif;
+      display: flex;
+      align-items: center;
+      height: 70px;
+      padding: 0 10px;
+    }
+    .navmenu a:hover {
+      color: #ffdd57;
+    }
+    .logout-btn-wrapper {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      height: 70px;
+    }
+    .btn-danger {
+      background: #e55c7d;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 24px;
+      font-size: 18px;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 600;
+      transition: background 0.3s, color 0.3s, transform 0.2s;
+      box-shadow: 0 2px 6px #4161ff22;
+      margin-left: 18px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .btn-danger:hover {
+      background: #252525;
+      color: #e55c7d;
+      transform: scale(1.07);
+    }
+    .content-section {
+      margin-top: 90px;
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 70vh;
+    }
+    .curved-container {
+      background: linear-gradient(120deg, #e3eafc 60%, #f8fafc 100%);
+      color: #252525;
+      border-radius: 22px;
+      box-shadow: 0 8px 32px #4161ff22;
+      padding: 38px 36px 32px 36px;
+      min-width: 340px;
+      max-width: 1200px; /* Increased max-width for more columns */
+      width: 100%;
+      margin: 0 auto;
+      animation: pop 0.7s 0.2s both;
+    }
+    .curved-container h2 {
+      font-size: 36px;
+      color: #155191;
+      font-family: 'Times New Roman', Times, serif;
+      margin-bottom: 18px;
+    }
+    .table {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      color: #252525;
+      font-family: 'Times New Roman', Times, serif;
+      margin-bottom: 0;
+    }
+    .table thead {
+      background: #155191;
+      color: #fff;
+    }
+    .table th, .table td {
+      padding: 14px 10px;
+      font-size: 18px;
+      text-align: center;
+    }
+    .table-striped tbody tr:nth-of-type(odd) {
+      background: #e3eafc55;
+    }
+    .table-hover tbody tr:hover {
+      background: #ffdd5733;
+    }
+    .btn-info {
+      background: #248af8;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 18px;
+      font-size: 16px;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 600;
+      margin-left: 8px;
+      transition: background 0.3s, color 0.3s, transform 0.2s;
+      box-shadow: 0 2px 6px #4161ff22;
+    }
+    .btn-info:hover {
+      background: #ffdd57;
+      color: #155191;
+      transform: scale(1.07);
+    }
+    .card.bg-light {
+      background: #f8fafc;
+      color: #252525;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px #4161ff22;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .card-title {
+      color: #248af8;
+      font-size: 22px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .display-6 {
+      font-size: 2.5rem;
+      color: #155191;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.95); }
+      60% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    @media (max-width: 600px) {
+      .curved-container { min-width: 90vw; padding: 18px 6vw; }
+      .content-section { margin-top: 60px; }
+      .curved-container h2 { font-size: 26px; }
+      .table th, .table td { font-size: 14px; padding: 8px 5px; } /* Smaller font for mobile */
+    }
+    @media (max-width: 900px) {
+      .header .container-fluid {
+        flex-direction: column;
+        height: auto;
+        padding: 10px 6vw;
+        gap: 10px;
+      }
+      .logo, .sitename, .navmenu, .navmenu ul, .navmenu ul li, .navmenu a {
+        height: auto;
+      }
+      .btn-danger {
+        margin-left: 0;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo"><i class="fas fa-coins"></i> STOCKER</div>
+  <div class="nav-center">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard_admin.html">Admin Dashboard</a></li>
+      <li><a href="dashboard_trader.html">Dashboard</a></li>
+      <li><a href="service-details-1.html">Trader Details</a></li>
+      <li><a href="#" class="active">Transactions</a></li>
+    </ul>
+  </div>
+  <div class="nav-actions">
+    <a class="btn" href="login.html">Logout</a>
+  </div>
+</nav>
+<main class="container content-section" style="display:flex;justify-content:center;align-items:flex-start;min-height:70vh;">
+    <div class="curved-container" style="width:100%;max-width:1200px;margin:0 auto;">
+      <div class="text-center mb-4">
+        <h2 style="margin-bottom:18px;">Transaction Details</h2>
+      </div>
+      <div class="table-responsive" style="margin-bottom:32px;">
+        <table class="table table-striped table-hover" style="margin-bottom:0;">
+          <thead class="table-dark">
+              <tr>
+                  <th>ID</th>
+                  <th>User</th>
+                  <th>Stock</th>
+                  <th>Action</th>
+                  <th>Quantity</th>
+                  <th>Price</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Date</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>101</td>
+                  <td>Nani</td>
+                  <td>AAPL</td>
+                  <td>Buy</td>
+                  <td>10</td>
+                  <td>\$170.00</td>
+                  <td>\$1,700.00</td>
+                  <td>Completed</td>
+                  <td>2024-07-20</td>
+              </tr>
+              <tr>
+                  <td>102</td>
+                  <td>Nikhil</td>
+                  <td>GOOGL</td>
+                  <td>Sell</td>
+                  <td>5</td>
+                  <td>\$120.50</td>
+                  <td>\$602.50</td>
+                  <td>Completed</td>
+                  <td>2024-07-19</td>
+              </tr>
+              <tr>
+                  <td>103</td>
+                  <td>Arjun Kumar</td>
+                  <td>MSFT</td>
+                  <td>Buy</td>
+                  <td>15</td>
+                  <td>\$420.00</td>
+                  <td>\$6,300.00</td>
+                  <td>Completed</td>
+                  <td>2024-07-20</td>
+              </tr>
+              <tr>
+                  <td>104</td>
+                  <td>Pranav</td>
+                  <td>AMZN</td>
+                  <td>Buy</td>
+                  <td>8</td>
+                  <td>\$185.25</td>
+                  <td>\$1,482.00</td>
+                  <td>Pending</td>
+                  <td>2024-07-21</td>
+              </tr>
+              <tr>
+                  <td>105</td>
+                  <td>Kesav</td>
+                  <td>TSLA</td>
+                  <td>Sell</td>
+                  <td>3</td>
+                  <td>\$250.75</td>
+                  <td>\$752.25</td>
+                  <td>Completed</td>
+                  <td>2024-07-18</td>
+              </tr>
+              <tr>
+                  <td>106</td>
+                  <td>Harish</td>
+                  <td>NVDA</td>
+                  <td>Buy</td>
+                  <td>7</td>
+                  <td>\$1100.00</td>
+                  <td>\$7,700.00</td>
+                  <td>Completed</td>
+                  <td>2024-07-20</td>
+              </tr>
+              <tr>
+                  <td>107</td>
+                  <td>Shannu</td>
+                  <td>META</td>
+                  <td>Buy</td>
+                  <td>12</td>
+                  <td>\$300.00</td>
+                  <td>\$3,600.00</td>
+                  <td>Completed</td>
+                  <td>2024-07-19</td>
+              </tr>
+              <tr>
+                  <td>108</td>
+                  <td>sai</td>
+                  <td>NFLX</td>
+                  <td>Sell</td>
+                  <td>6</td>
+                  <td>\$650.00</td>
+                  <td>\$3,900.00</td>
+                  <td>Completed</td>
+                  <td>2024-07-18</td>
+              </tr>
+              <tr>
+                  <td>109</td>
+                  <td>Yashwanth</td>
+                  <td>AMD</td>
+                  <td>Buy</td>
+                  <td>20</td>
+                  <td>\$160.00</td>
+                  <td>\$3,200.00</td>
+                  <td>Pending</td>
+                  <td>2024-07-21</td>
+              </tr>
+          </tbody>
+      </table>
+      </div>
+    </div>
+  </main>
+<footer class="footer" style="background-color:#212222;color:white;text-align:center;padding:20px;position:relative;bottom:0;width:100%;font-family:'Times New Roman',Times,serif;">
+  <div><i class="fas fa-coins"></i> STOCKER © 2025</div>
+  <div class="social-icons" style="margin-top: 10px;">
+    <a href="#" style="color:white;"><i class="fab fa-instagram"></i></a>
+    <a href="#" style="color:white;"><i class="fab fa-twitter"></i></a>
+    <a href="#" style="color:white;"><i class="fab fa-linkedin"></i></a>
+  </div>
+</footer>
+</body>
+</html>

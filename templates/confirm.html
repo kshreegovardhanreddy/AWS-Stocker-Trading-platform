@@ -1,0 +1,129 @@
+<!-- templates/confirm.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Email Confirmation | Stocker’s App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: url('https://i.pinimg.com/736x/15/3f/02/153f024eab7a0c3e6381bfc27077061c.jpg') no-repeat center center/cover;
+    }
+    .container {
+      display: flex;
+      max-width: 800px;
+      width: 100%;
+      background: #afe3ea;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      overflow: hidden;
+      animation: fadeIn 1s ease-in-out;
+    }
+    .form-container {
+      width: 50%;
+      padding: 40px;
+    }
+    .form-container h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .form-container p {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
+    .form-container input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s;
+      background: #fff;
+      color: #333;
+    }
+    .form-container input:focus {
+      border-color: #4caf50;
+      box-shadow: 0 0 0 3px #e6f5ea;
+    }
+    .form-container button {
+      width: 100%;
+      padding: 12px;
+      background: #040404;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+    .form-container button:hover {
+      background: #676060;
+    }
+    .right {
+      width: 50%;
+      background: #ecf9f1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      text-align: center;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .right img {
+      width: 100px;
+      border-radius: 80px;
+      margin-bottom: 20px;
+    }
+    .right p {
+      font-size: 1.8rem;
+      color: white;
+      max-width: 300px;
+    }
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .form-container, .right {
+        width: 100%;
+      }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form class="form-container" method="POST" action="/confirm">
+      <h2>Email Verification</h2>
+      <p>Enter your email address and the OTP sent to your inbox to continue.</p>
+
+      <input type="email" name="email" placeholder="Enter your email" required />
+      <input type="text" name="code" placeholder="Enter OTP" required />
+
+      <button type="submit">Verify</button>
+
+    </form>
+
+    <div class="right" style="background: url('https://i.pinimg.com/736x/1c/aa/d6/1caad6e4c0f2f5ac67850bbeffb92f9a.jpg') no-repeat center center/cover;">
+      <img src="https://i.pinimg.com/736x/30/bf/c2/30bfc28dea656ad415ae6790affc13d8.jpg" />
+      <p>Secure your account with Stocker’s App.</p>
+    </div>
+  </div>
+</body>
+</html>

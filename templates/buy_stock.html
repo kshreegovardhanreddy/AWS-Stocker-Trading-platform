@@ -1,0 +1,514 @@
+<!-- buy_stock.html (HTML only) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy Stock - Stocker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      margin: 0;
+      padding: 0;
+      background-color: black;
+      color: white;
+    }
+    nav {
+      background-color: #212222;
+      color: white;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      font-family: 'Times New Roman', Times, serif;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo img {
+      height: 36px;
+      width: 36px;
+      border-radius: 8px;
+      margin-right: 8px;
+    }
+    .nav-center ul {
+      list-style: none;
+      display: flex;
+      font-size: 20px;
+      gap: 20px;
+      font-family: 'Times New Roman', Times, serif;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-center a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .nav-center a:hover {
+      color: #ffdd57;
+    }
+    .nav-actions .btn {
+      background-color: #a0a09d;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+      font-family: 'Times New Roman', Times, serif;
+      margin-left: 10px;
+    }
+    .nav-actions .btn:hover {
+      background-color: #ffc107;
+      color: black;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 45px;
+      margin-top: 20px;
+      color: #248af8;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .buy-section {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 70vh;
+      padding: 40px 10px 0 10px;
+    }
+    .buy-card {
+      background: linear-gradient(120deg, #e3eafc 60%, #f8fafc 100%);
+      color: #252525;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px #4161ff22;
+      padding: 38px 36px 32px 36px;
+      min-width: 340px;
+      max-width: 400px;
+      width: 100%;
+      margin-top: 10px;
+      margin-bottom: 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: pop 0.7s 0.2s both;
+    }
+    .buy-card h2 {
+      font-size: 32px;
+      margin-bottom: 8px;
+      color: #155191;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .buy-card p {
+      font-size: 18px;
+      color: #252525;
+      margin-bottom: 18px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .form-group {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .form-group label {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #155191;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .form-group input[type="number"], .form-group input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #b6b6b6;
+      font-size: 18px;
+      font-family: 'Times New Roman', Times, serif;
+      margin-bottom: 4px;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-group input:focus {
+      border-color: #155191;
+      box-shadow: 0 4px 16px #15519133;
+    }
+    .input-group {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .input-group-text {
+      background: #155191;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px 0 0 8px;
+      font-size: 18px;
+      font-family: 'Times New Roman', Times, serif;
+      border: none;
+    }
+    .form-group input[readonly] {
+      background: #f4f7fa;
+      color: #252525;
+      border-radius: 0 8px 8px 0;
+      border-left: none;
+    }
+    .buy-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .buy-btn {
+      background: #155191;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 28px;
+      font-size: 20px;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s, transform 0.2s;
+      box-shadow: 0 2px 6px #4161ff22;
+    }
+    .buy-btn:hover {
+      background: #ffdd57;
+      color: #155191;
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px #4161ff55;
+    }
+    .cancel-btn {
+      background: #f0f2f5;
+      color: #252525;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 28px;
+      font-size: 20px;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s, transform 0.2s;
+      box-shadow: 0 2px 6px #4161ff22;
+    }
+    .cancel-btn:hover {
+      background: #e55c7d;
+      color: white;
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px #4161ff55;
+    }
+    .table-btn {
+      background: #155191;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 16px;
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: 600;
+      margin-right: 8px;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s, transform 0.2s;
+      box-shadow: 0 2px 6px #4161ff22;
+    }
+    .table-btn.buy-action:hover {
+      background: #ffdd57;
+      color: #155191;
+      transform: scale(1.07);
+    }
+    .table-btn.sell-action {
+      background: #e55c7d;
+      color: white;
+    }
+    .table-btn.sell-action:hover {
+      background: #252525;
+      color: #e55c7d;
+      transform: scale(1.07);
+    }
+    .stocks-section table tr:hover {
+      background: #e3eafc55;
+    }
+    @media (max-width: 600px) {
+      .buy-card { min-width: 90vw; padding: 18px 6vw; }
+      .section-title { font-size: 32px; }
+    }
+    @keyframes pop {
+      0% { transform: scale(0.95); }
+      60% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .table-radius-fix thead tr th:first-child {
+      border-top-left-radius: 14px;
+    }
+    .table-radius-fix thead tr th:last-child {
+      border-top-right-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><i class="fas fa-coins"></i> STOCKER</div>
+    <div class="nav-center">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard_admin.html">Admin Dashboard</a></li>
+        <li><a href="dashboard_trader.html">Dashboard</a></li>
+        <li><a href="#" class="active">Buy Stock</a></li>
+      </ul>
+    </div>
+    <div class="nav-actions">
+      <a class="btn" href="login.html">Logout</a>
+    </div>
+  </nav>
+
+  <div class="section-title"><b>Buy Stock</b></div>
+  <section class="buy-section">
+    <div class="buy-card" id="buy-card">
+      <h2 id="buy-stock-title">Buy Stock: TCS</h2>
+      <p id="buy-stock-desc">Tata Consultancy Services - Current Price: ₹3500</p>
+      <form id="buy-form" autocomplete="off">
+        <div class="form-group">
+          <label for="quantity">Quantity</label>
+          <input type="number" id="quantity" name="quantity" min="1" required>
+        </div>
+        <div class="form-group">
+          <label>Estimated Total:</label>
+          <div class="input-group">
+            <span class="input-group-text">₹</span>
+            <input type="text" id="total" readonly>
+          </div>
+        </div>
+        <div class="buy-actions">
+          <button type="submit" class="buy-btn">Confirm Purchase</button>
+          <button type="button" class="cancel-btn" onclick="window.location.href='dashboard_trader.html'">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="available-stocks-section" style="display:flex;flex-direction:column;align-items:center;margin-bottom:60px;">
+    <h2 style="color:#248af8;font-size:32px;margin-bottom:18px;font-family:'Times New Roman',Times,serif;">Available Stocks</h2>
+    <div style="overflow-x:auto;width:100%;max-width:900px;">
+      <table class="table-radius-fix" style="width:100%;border-collapse:collapse;background:#fff;color:#252525;border-radius:14px;box-shadow:0 4px 18px #4161ff22;font-family:'Times New Roman',Times,serif;">
+        <thead style="background:#155191;color:#fff;">
+          <tr>
+            <th style="padding:14px 10px;font-size:18px;">Symbol</th>
+            <th style="padding:14px 10px;font-size:18px;">Name</th>
+            <th style="padding:14px 10px;font-size:18px;">Price</th>
+            <th style="padding:14px 10px;font-size:18px;">Sector</th>
+            <th style="padding:14px 10px;font-size:18px;">Industry</th>
+            <th style="padding:14px 10px;font-size:18px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="transition:background 0.2s;">
+            <td style="padding:12px 10px;text-align:center;">TCS</td>
+            <td style="padding:12px 10px;">Tata Consultancy Services</td>
+            <td style="padding:12px 10px;text-align:center;">₹3500</td>
+            <td style="padding:12px 10px;">IT</td>
+            <td style="padding:12px 10px;">Consulting & Services</td>
+            <td style="padding:12px 10px;text-align:center;">
+              <button class="buy-btn table-btn buy-action" onclick="selectStock('TCS','Tata Consultancy Services',3500)">Buy</button>
+              <button class="cancel-btn table-btn sell-action" onclick="showSellModal('TCS','Tata Consultancy Services')">Sell</button>
+            </td>
+          </tr>
+          <tr style="transition:background 0.2s;">
+            <td style="padding:12px 10px;text-align:center;">INFY</td>
+            <td style="padding:12px 10px;">Infosys</td>
+            <td style="padding:12px 10px;text-align:center;">₹1550</td>
+            <td style="padding:12px 10px;">IT</td>
+            <td style="padding:12px 10px;">Consulting & Services</td>
+            <td style="padding:12px 10px;text-align:center;">
+              <button class="buy-btn table-btn buy-action" onclick="selectStock('INFY','Infosys',1550)">Buy</button>
+              <button class="cancel-btn table-btn sell-action" onclick="showSellModal('INFY','Infosys')">Sell</button>
+            </td>
+          </tr>
+          <tr style="transition:background 0.2s;">
+            <td style="padding:12px 10px;text-align:center;">RELIANCE</td>
+            <td style="padding:12px 10px;">Reliance Industries</td>
+            <td style="padding:12px 10px;text-align:center;">₹2850</td>
+            <td style="padding:12px 10px;">Conglomerate</td>
+            <td style="padding:12px 10px;">Energy & Retail</td>
+            <td style="padding:12px 10px;text-align:center;">
+              <button class="buy-btn table-btn buy-action" onclick="selectStock('RELIANCE','Reliance Industries',2850)">Buy</button>
+              <button class="cancel-btn table-btn sell-action" onclick="showSellModal('RELIANCE','Reliance Industries')">Sell</button>
+            </td>
+          </tr>
+          <tr style="transition:background 0.2s;">
+            <td style="padding:12px 10px;text-align:center;">HDFCBANK</td>
+            <td style="padding:12px 10px;">HDFC Bank</td>
+            <td style="padding:12px 10px;text-align:center;">₹1700</td>
+            <td style="padding:12px 10px;">Banking</td>
+            <td style="padding:12px 10px;">Financial Services</td>
+            <td style="padding:12px 10px;text-align:center;">
+              <button class="buy-btn table-btn buy-action" onclick="selectStock('HDFCBANK','HDFC Bank',1700)">Buy</button>
+              <button class="cancel-btn table-btn sell-action" onclick="showSellModal('HDFCBANK','HDFC Bank')">Sell</button>
+            </td>
+          </tr>
+          <tr style="transition:background 0.2s;">
+            <td style="padding:12px 10px;text-align:center;">SBIN</td>
+            <td style="padding:12px 10px;">State Bank of India</td>
+            <td style="padding:12px 10px;text-align:center;">₹780</td>
+            <td style="padding:12px 10px;">Banking</td>
+            <td style="padding:12px 10px;">Financial Services</td>
+            <td style="padding:12px 10px;text-align:center;">
+              <button class="buy-btn table-btn buy-action" onclick="selectStock('SBIN','State Bank of India',780)">Buy</button>
+              <button class="cancel-btn table-btn sell-action" onclick="showSellModal('SBIN','State Bank of India')">Sell</button>
+            </td>
+          </tr>
+          <tr style="transition:background 0.2s;">
+            <td style="padding:12px 10px;text-align:center;">ITC</td>
+            <td style="padding:12px 10px;">ITC Limited</td>
+            <td style="padding:12px 10px;text-align:center;">₹450</td>
+            <td style="padding:12px 10px;">FMCG</td>
+            <td style="padding:12px 10px;">Consumer Goods</td>
+            <td style="padding:12px 10px;text-align:center;">
+              <button class="buy-btn table-btn buy-action" onclick="selectStock('ITC','ITC Limited',450)">Buy</button>
+              <button class="cancel-btn table-btn sell-action" onclick="showSellModal('ITC','ITC Limited')">Sell</button>
+            </td>
+          </tr>
+          <tr style="transition:background 0.2s;">
+            <td style="padding:12px 10px;text-align:center;">MARUTI</td>
+            <td style="padding:12px 10px;">Maruti Suzuki</td>
+            <td style="padding:12px 10px;text-align:center;">₹11,000</td>
+            <td style="padding:12px 10px;">Automobile</td>
+            <td style="padding:12px 10px;">Passenger Vehicles</td>
+            <td style="padding:12px 10px;text-align:center;">
+              <button class="buy-btn table-btn buy-action" onclick="selectStock('MARUTI','Maruti Suzuki',11000)">Buy</button>
+              <button class="cancel-btn table-btn sell-action" onclick="showSellModal('MARUTI','Maruti Suzuki')">Sell</button>
+            </td>
+          </tr>
+          <tr style="transition:background 0.2s;">
+            <td style="padding:12px 10px;text-align:center;">ADANIGREEN</td>
+            <td style="padding:12px 10px;">Adani Green Energy</td>
+            <td style="padding:12px 10px;text-align:center;">₹1,900</td>
+            <td style="padding:12px 10px;">Energy</td>
+            <td style="padding:12px 10px;">Renewable Energy</td>
+            <td style="padding:12px 10px;text-align:center;">
+              <button class="buy-btn table-btn buy-action" onclick="selectStock('ADANIGREEN','Adani Green Energy',1900)">Buy</button>
+              <button class="cancel-btn table-btn sell-action" onclick="showSellModal('ADANIGREEN','Adani Green Energy')">Sell</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="modal-overlay" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.45);z-index:1000;justify-content:center;align-items:center;">
+    <div id="modal-box" style="background:#fff;color:#252525;padding:36px 32px 28px 32px;border-radius:18px;box-shadow:0 8px 32px #4161ff55;min-width:320px;max-width:90vw;text-align:center;animation:pop 0.5s;">
+      <div id="modal-message" style="font-size:22px;font-family:'Times New Roman',Times,serif;margin-bottom:24px;"></div>
+      <div style="display:flex;justify-content:center;gap:18px;">
+        <button id="modal-yes" class="buy-btn" style="padding:10px 28px;font-size:18px;">Yes</button>
+        <button id="modal-cancel" class="cancel-btn" style="padding:10px 28px;font-size:18px;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" style="background-color:#212222;color:white;text-align:center;padding:20px;position:relative;bottom:0;width:100%;font-family:'Times New Roman',Times,serif;">
+    <div><i class="fas fa-coins"></i> STOCKER © 2025</div>
+    <div class="social-icons" style="margin-top: 10px;">
+      <a href="#" style="color:white;"><i class="fab fa-instagram"></i></a>
+      <a href="#" style="color:white;"><i class="fab fa-twitter"></i></a>
+      <a href="#" style="color:white;"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Calculate total price
+    let currentPrice = 3500;
+    let currentSymbol = 'TCS';
+    let currentName = 'Tata Consultancy Services';
+    function updateTotal() {
+      const quantity = parseInt(document.getElementById('quantity').value) || 0;
+      const total = (quantity * currentPrice).toFixed(2);
+      document.getElementById('total').value = total;
+    }
+    document.getElementById('quantity').addEventListener('input', updateTotal);
+    // Modal logic
+    function showModal(message, onYes) {
+      document.getElementById('modal-message').textContent = message;
+      document.getElementById('modal-overlay').style.display = 'flex';
+      const yesBtn = document.getElementById('modal-yes');
+      const cancelBtn = document.getElementById('modal-cancel');
+      function cleanup() {
+        document.getElementById('modal-overlay').style.display = 'none';
+        yesBtn.removeEventListener('click', yesHandler);
+        cancelBtn.removeEventListener('click', cancelHandler);
+      }
+      function yesHandler() {
+        cleanup();
+        if (onYes) onYes();
+      }
+      function cancelHandler() {
+        cleanup();
+      }
+      yesBtn.addEventListener('click', yesHandler);
+      cancelBtn.addEventListener('click', cancelHandler);
+    }
+    // Form submit handler
+    document.getElementById('buy-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      showModal('Are you sure you want to purchase ' + currentSymbol + '?', function() {
+        showModal('Successfully purchased ' + currentSymbol + '!', function() {
+          window.location.href = 'dashboard_trader.html';
+        }, true);
+      });
+    });
+    // Table Sell button handler
+    function showSellModal(symbol, name) {
+      showModal('Are you really want to sell ' + symbol + ' (' + name + ')?', function() {
+        showModal('Successfully sold ' + symbol + '!', null, true);
+      });
+    }
+    // Select stock from table to display in buy card
+    function selectStock(symbol, name, price) {
+      document.getElementById('buy-stock-title').textContent = 'Buy Stock: ' + symbol;
+      document.getElementById('buy-stock-desc').textContent = name + ' - Current Price: ₹' + price;
+      currentPrice = price;
+      currentSymbol = symbol;
+      currentName = name;
+      document.getElementById('quantity').value = '';
+      document.getElementById('total').value = '';
+      document.getElementById('quantity').focus();
+    }
+    // Enhanced modal logic to support info-only modal (no Yes/No)
+    (function enhanceModal() {
+      const modalOverlay = document.getElementById('modal-overlay');
+      const yesBtn = document.getElementById('modal-yes');
+      const cancelBtn = document.getElementById('modal-cancel');
+      window.showModal = function(message, onYes, infoOnly) {
+        document.getElementById('modal-message').textContent = message;
+        modalOverlay.style.display = 'flex';
+        if (infoOnly) {
+          yesBtn.textContent = 'OK';
+          cancelBtn.style.display = 'none';
+        } else {
+          yesBtn.textContent = 'Yes';
+          cancelBtn.style.display = 'inline-block';
+        }
+        function cleanup() {
+          modalOverlay.style.display = 'none';
+          yesBtn.removeEventListener('click', yesHandler);
+          cancelBtn.removeEventListener('click', cancelHandler);
+        }
+        function yesHandler() {
+          cleanup();
+          if (onYes) onYes();
+        }
+        function cancelHandler() {
+          cleanup();
+        }
+        yesBtn.addEventListener('click', yesHandler);
+        cancelBtn.addEventListener('click', cancelHandler);
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!-- templates/dashboard_admin.html (HTML only) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Stocker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      margin: 0;
+      padding: 0;
+      background-color: black;
+      color: white;
+    }
+    nav {
+      background-color: #212222;
+      color: white;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      font-family: 'Times New Roman', Times, serif;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo img {
+      height: 36px;
+      width: 36px;
+      border-radius: 8px;
+      margin-right: 8px;
+    }
+    .nav-center ul {
+      list-style: none;
+      display: flex;
+      font-size: 20px;
+      gap: 20px;
+      font-family: 'Times New Roman', Times, serif;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-center a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .nav-center a:hover {
+      color: #ffdd57;
+    }
+    .nav-actions .btn {
+      background-color: #e7e7de;
+      color: black;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+      font-family: 'Times New Roman', Times, serif;
+      margin-left: 10px;
+    }
+    .nav-actions .btn:hover {
+      background-color: #ffc107;
+      color: black;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 48px;
+      margin: 40px 0 20px 0;
+      color: white;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .services {
+      padding: 50px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .service-card {
+      background: grey;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      margin: 10px;
+      text-align: center;
+      flex: 1 1 260px;
+      min-width: 260px;
+      max-width: 300px;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.3s cubic-bezier(0.4,0.2,0.2,1), box-shadow 0.3s cubic-bezier(0.4,0.2,0.2,1);
+      font-family: 'Times New Roman', Times, serif;
+      color: black;
+    }
+    .service-card:hover,
+    .service-card:focus,
+    .service-card.service-card-active {
+      transform: scale(1.06) translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+      outline: none;
+      z-index: 2;
+    }
+    .service-card .icon {
+      font-size: 48px;
+      color: #0d0d0e;
+      margin-bottom: 16px;
+    }
+    .service-card h3 {
+      color: black;
+      font-size: 26px;
+      margin-bottom: 10px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .service-card p {
+      color: black;
+      font-size: 18px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .service-btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 24px;
+      background: #c7cacd;
+      color: black;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      font-family: 'Times New Roman', Times, serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s, transform 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .service-btn:hover, .service-btn:focus {
+      background: #c5c4c0;
+      color: #e8eef4;
+      transform: scale(1.07);
+      outline: none;
+    }
+    .footer {
+      background-color: #212222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      bottom: 0;
+      width: 100%;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .footer a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .footer a:hover {
+      color: #ffdd57;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><i class="fas fa-coins"></i>
+      <span>STOCKER</span>
+    </div>
+    <div class="nav-center">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#services">Admin Services</a></li>
+      </ul>
+    </div>
+    <div class="nav-actions">
+      <a class="btn" href="login.html">Logout</a>
+    </div>
+  </nav>
+
+  <div class="section-title" id="services"><b>Admin Services</b></div>
+  <section class="services">
+    <div class="service-card" tabindex="0">
+      <div class="icon"><i class="fas fa-users"></i></div>
+      <h3>View Traders</h3>
+      <p>Manage all registered traders in the platform.</p>
+      <a href="#" class="service-btn">View Traders</a>
+    </div>
+    <div class="service-card" tabindex="0">
+      <div class="icon"><i class="fas fa-file-invoice-dollar"></i></div>
+      <h3>View Transactions</h3>
+      <p>Monitor all trade transactions on the platform.</p>
+      <a href="#" class="service-btn">View Transactions</a>
+    </div>
+    <div class="service-card" tabindex="0">
+      <div class="icon"><i class="fas fa-briefcase"></i></div>
+      <h3>View Portfolios</h3>
+      <p>Monitor all trader's portfolios on the platform.</p>
+      <a href="#" class="service-btn">View Portfolios</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div><i class="fas fa-coins"></i> STOCKER © 2025</div>
+    <div class="social-icons" style="margin-top: 10px;">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Interactive card focus/hover effect for accessibility
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          card.classList.add('service-card-active');
+          setTimeout(() => card.classList.remove('service-card-active'), 200);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

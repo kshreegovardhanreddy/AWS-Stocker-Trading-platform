@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | Stocker’s App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: url('https://i.pinimg.com/736x/15/3f/02/153f024eab7a0c3e6381bfc27077061c.jpg') no-repeat center center/cover;
+    }
+    .container {
+      display: flex;
+      max-width: 800px;
+      width: 100%;
+      background: #afe3ea;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      overflow: hidden;
+      animation: fadeIn 1s ease-in-out;
+    }
+    .form-container {
+      width: 50%;
+      padding: 40px;
+    }
+    .form-container h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .form-container p {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 20px;
+    }
+    .form-container input, .form-container select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s;
+      background: #fff;
+      color: #333;
+    }
+    .form-container input:focus, .form-container select:focus {
+      border-color: #4caf50;
+      box-shadow: 0 0 0 3px #e6f5ea;
+    }
+    .form-container .actions {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+    .form-container button {
+      width: 100%;
+      padding: 12px;
+      background: #040404;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+    .form-container button:hover {
+      background: #676060;
+    }
+    .social {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .social button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .social img {
+      width: 30px;
+    }
+    .right {
+      width: 50%;
+      background: #ecf9f1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      text-align: center;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .right img {
+      width: 100px;
+      border-radius: 80px;
+      margin-bottom: 20px;
+    }
+    .right p {
+      font-size: 1.8rem;
+      color: white;
+      max-width: 300px;
+    }
+    .toggle {
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+    .toggle a {
+      color: #4caf50;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .form-container, .right {
+        width: 100%;
+      }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="container">
+    <form class="form-container" id="form-box" method="POST" action="/login">
+      <h2 id="form-title" style="font-family: 'Times New Roman', Times, serif;">Welcome back!</h2>
+      <p id="form-subtext" style="font-family: 'Times New Roman', Times, serif; font-size: 1.2rem; color: black;">
+        Simplify your workflow and boost your productivity with 
+        <b style="font-family: 'Times New Roman', Times, serif;">Stocker’s App</b>.
+      </p>
+
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="password" name="password" placeholder="Password" required />
+
+      <div class="actions">
+        <span id="forgot" style="color: #888; cursor: pointer;">Forgot Password?</span>
+      </div>
+
+      <button type="submit" style="color: white;">Login</button>
+
+      <div class="social">
+        <button><img src="https://cdn-icons-png.flaticon.com/512/281/281764.png" alt="Google" /></button>
+        <button><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" /></button>
+        <button><img src="https://cdn-icons-png.flaticon.com/512/732/732221.png" alt="Apple" /></button>
+      </div>
+
+      <div class="toggle">
+        <span id="toggleText">Not a member? <a href="/register" style="color: darkgreen;">Register now</a></span>
+      </div>
+
+    </form>
+
+    <div class="right" style="background: url('https://i.pinimg.com/736x/1c/aa/d6/1caad6e4c0f2f5ac67850bbeffb92f9a.jpg') no-repeat center center/cover;">
+      <img src="https://i.pinimg.com/736x/30/bf/c2/30bfc28dea656ad415ae6790affc13d8.jpg" />
+      <p style="font-family: 'Times New Roman', Times, serif;">
+        Make your work easier and organized with 
+        <b style="font-family: 'Times New Roman', Times, serif; font-size: 2rem;">Stocker’s App</b>.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

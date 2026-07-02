@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stocker - Cloud-Based Stock Trading Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      color: #ffffff;
+    }
+    nav {
+      background: rgba(31,28,44,0.95);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fcb045;
+    }
+    .nav-center ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-center a {
+      text-decoration: none;
+      color: #f8f8f8;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-center a:hover {
+      color: #fcb045;
+    }
+    .nav-actions .btn {
+      background: linear-gradient(to right, #fcb045, #fd1d1d);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 1rem;
+      transition: 0.3s;
+    }
+    .nav-actions .btn:hover {
+      background: linear-gradient(to right, #fd1d1d, #fcb045);
+    }
+    .hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero .content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 2rem;
+  text-align: center;
+  color: #ffffff;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.hero p {
+  font-size: 1.4rem;
+  max-width: 800px;
+}
+
+    .hero video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin: 4rem 0 2rem;
+      text-align: center;
+      color: #fcb045;
+    }
+    .about-section, .services {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 2rem;
+      gap: 2rem;
+    }
+    .about-img img {
+      width: 220px;
+      border-radius: 50%;
+      border: 5px solid #fcb045;
+    }
+    .about-content {
+      max-width: 600px;
+    }
+    .about-content h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .services .service-card {
+      background: linear-gradient(135deg, #434343, #000000);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      max-width: 260px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    }
+    .service-card i {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      color: #fcb045;
+    }
+    .service-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+      color: #ffffff;
+    }
+    .service-card p {
+      color: #ddd;
+      font-size: 0.95rem;
+    }
+    .footer {
+      background: rgba(31,28,44,0.95);
+      padding: 2rem 1rem;
+      text-align: center;
+      margin-top: 4rem;
+    }
+    .footer a {
+      color: #fcb045;
+      margin: 0 0.5rem;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .footer a:hover {
+      color: #fd1d1d;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><i class="fas fa-chart-line"></i> STOCKER</div>
+    <div class="nav-center">
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+      </ul>
+    </div>
+    <div class="nav-actions">
+  <a href="/login" class="btn" style="text-decoration: none;">Login</a>
+  <a href="/register" class="btn" style="text-decoration: none;">Signup</a>
+</div>
+
+
+  </nav>
+
+  <section class="hero" id="hero">
+  <video class="hero-bg" autoplay muted loop playsinline>
+    <source src="../static/videos/stock.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="content">
+    <h1>Invest Smart with Stocker</h1>
+    <p>Seamless, cloud-native, and real-time stock trading experience that empowers your financial future.</p>
+  </div>
+</section>
+
+
+  <div class="section-title" id="about">Empowering Your Trades</div>
+  <section class="about-section">
+    <div class="about-img">
+      <img src="https://i.pinimg.com/736x/d6/a9/bb/d6a9bbcc8ecbd7c15f57e77d18a68819.jpg" alt="About">
+    </div>
+    <div class="about-content">
+      <h3>Advanced cloud trading for modern investors</h3>
+      <p>Stocker revolutionizes trading with lightning-fast execution, secure access, and dynamic portfolio analytics—built on Flask, AWS EC2, and DynamoDB. Whether you’re at home or on the go, our platform is ready for your next trade.</p>
+    </div>
+  </section>
+
+  <div class="section-title" id="services">Our Services</div>
+  <section class="services">
+    <div class="service-card">
+      <i class="fas fa-lock"></i>
+      <h3>Secure Login</h3>
+      <p>2FA and encryption to keep your account safe.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-bolt"></i>
+      <h3>Fast Execution</h3>
+      <p>Never miss an opportunity with low-latency trades.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-chart-line"></i>
+      <h3>Portfolio Tracking</h3>
+      <p>Visualize and optimize your investments easily.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-cloud"></i>
+      <h3>Anytime Access</h3>
+      <p>Trade anywhere on a secure cloud-based platform.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-lightbulb"></i>
+      <h3>Smart Analytics</h3>
+      <p>Make informed decisions with real-time market insights.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>STOCKER &copy; 2025 | Follow us:
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </footer>
+</body>
+</html>

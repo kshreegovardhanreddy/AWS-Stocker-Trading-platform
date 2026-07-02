@@ -1,0 +1,1 @@
+# AWS-Stocker-Trading-platform
